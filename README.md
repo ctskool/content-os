@@ -24,40 +24,39 @@
 
 ## The workflow
 
-Run `/content-os:morning-intel` for **one brief**. It finds breakout videos in your niche,
-checks what you already covered and ranks ideas for your audience. Pick one and ask for a recording outline.
+### 1. Pick a topic
 
-```mermaid
-flowchart TD
-    A["Morning brief<br/>Research + outlier radar + ranked plan"] -->|You pick a topic| B["Script<br/>Hook + recording outline"]
-    B -->|You record and edit| C["Publish<br/>Your channel or approved trial reels"]
-    C --> D["Winner check<br/>24 hours and 7 days"]
-    D -->|You confirm the version| E["Crosspost<br/>Platform drafts"]
-    D -->|Log the opening and result| H["hook-bank.md"]
-    H -. Topics already covered .-> A
-    H -. Openings to try again .-> B
-    classDef step fill:#151514,stroke:#858179,color:#ebe8e0
-    classDef memory fill:#ff6a3d,stroke:#ff6a3d,color:#0d0d0c
-    class A,B,C,D,E step
-    class H memory
-```
+Run `/content-os:morning-intel` for a ranked content plan. Open the **visual outlier radar** from the brief
+to see how each breakout video compares with that channel’s usual views.
 
-### Inside the morning brief
+<details>
+<summary>See a sample idea and opening</summary>
 
-The **content plan** links to the **visual outlier radar**. Open the page to browse thumbnails,
-sort videos and see how far each one rose above its channel’s usual views. Each idea drawn from
-the radar links to the original video and suggests a different angle.
+In this example, two fictional espresso channels tested grinder settings and reached **4.2×** and **3.1×** their usual views.
 
-> **Example from a fictional home espresso channel**
->
-> **16/18 · Can a cheap grinder fix a sour espresso?**<br>
-> Two small channels tested grinder settings and reached **4.2×** and **3.1×** their usual views.<br>
-> **Your angle** — Keep the beans and machine the same. Change only the grind.<br>
-> **Opening** — “I made three shots with the same beans. Only one tasted good.”
+- **Idea** — Can a cheap grinder fix sour espresso?
+- **Angle** — Keep the beans and machine the same. Change only the grind.
+- **Opening** — “I made three shots with the same beans. Only one tasted good.”
 
-Choose a topic and run `/content-os:script`. For long-form video you get a word-for-word opening,
-timed sections, talking points, sources and notes on what to show. Record and cut the video with your
-editor of choice. [Claude Edit](https://github.com/ctskool/claude-edit) installs separately.
+</details>
+
+### 2. Write and record
+
+Give `/content-os:script` your idea. It checks your sources and looks at openings that worked for you.
+For a long video, you get a word-for-word hook, timed talking points and notes on what to show.
+You record and edit. [Claude Edit](https://github.com/ctskool/claude-edit) is available separately.
+
+### 3. Publish and check the results
+
+Publish on your channel or approve Instagram trial reels. Then run `/content-os:winner-check` twice.
+
+| When | What to look for |
+| --- | --- |
+| **24 hours** | Which version is ahead? Confirm your pick before crossposting. |
+| **7 days** | How did the video compare with your other posts in the same format? |
+
+**What carries over?** Winner check saves the hook pattern and result in `hook-bank.md`.
+The next brief can skip topics you’ve covered, and the next script can reuse a strong opening pattern.
 
 ## Install
 
