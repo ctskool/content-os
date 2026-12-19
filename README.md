@@ -89,7 +89,8 @@ In Claude Code, paste:
 Or in a terminal:
 
 ```
-claude plugin install content-os --marketplace ctskool/content-os
+claude plugin marketplace add ctskool/content-os
+claude plugin install content-os@content-os
 ```
 
 Then start a session in the folder you want your content in and type `/content-os:setup`.
