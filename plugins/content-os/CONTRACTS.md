@@ -14,7 +14,7 @@ here first, then in the code.
 | Hook bank | `<workspace>/hook-bank.md` |
 | Briefs | `<workspace>/briefs/YYYY-MM-DD.md` |
 | Scripts written by `/content-os:script` | `<workspace>/scripts/YYYY-MM-DD-<slug>.md` |
-| Radar reports | `<workspace>/radar/YYYY-MM-DD.md` |
+| Radar reports | `<workspace>/radar/YYYY-MM-DD.md`, and the same day as a page to read: `<workspace>/radar/YYYY-MM-DD.html` |
 | Fetcher cache | `<workspace>/cache/YYYY-MM-DD/<source>.json` |
 | State | `<workspace>/state/radar.json`, `<workspace>/state/intel.json` |
 
@@ -148,3 +148,11 @@ instagram.call("GET", "/<id>/media", fields="id,caption")   # -> dict; raises in
 `ApiError` carries Meta's message and codes and never the token. Nothing else
 in the plugin builds a Meta URL. `scripts/ig_post.py` posts through it;
 `collectors/instagram_stats.py` reads through it.
+
+## The radar page
+
+`scripts/radar_page.py` turns a day's radar report into `<workspace>/radar/YYYY-MM-DD.html`: one row per video
+with its thumbnail, channel, views, and how far above that channel's usual it is. `radar.py` rebuilds it at the
+end of every run; it can also be run alone with a date or a report path. The markdown report stays the source of
+truth and is what `intel/fetch_outliers.py` reads. `radar.page_language` in the profile is `"en"` to open the
+page on English titles only, anything else to open on every language; the page has a switch either way.

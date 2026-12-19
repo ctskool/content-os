@@ -252,7 +252,7 @@ If outlier radar is off, skip to the next step. Otherwise run the radar so they 
 ```
 python "${CLAUDE_PLUGIN_ROOT}/scripts/radar.py"
 ```
-Open the report in `radar/` and show them the three most interesting results in a sentence each: who, what, how
+Open the page it prints on its `page:` line (`radar/YYYY-MM-DD.html`) in their browser, and show them the three most interesting results in a sentence each: who, what, how
 far above that channel's usual. If it found nothing, say so and suggest one broader search phrase.
 
 ## Step 9: What to type from now on

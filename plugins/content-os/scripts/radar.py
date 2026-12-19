@@ -698,6 +698,11 @@ def main() -> None:
           f"watchlist {len(state['watchlist'])} channels ({len(evicted)} evicted), "
           f"{time.time() - started_at:.0f}s")
     print(f"report: {path}")
+    try:  # the readable page, rebuilt from the whole day's report
+        import radar_page
+        print(f"page: {radar_page.build(path)}")
+    except Exception as e:  # never fail a run over the page
+        print(f"WARN: page not built: {e}")
 
 
 if __name__ == "__main__":

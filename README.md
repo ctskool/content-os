@@ -52,7 +52,7 @@ asking ("turn on trial reels").
 | Module | What it does | Needs | You type |
 |---|---|---|---|
 | **Morning intel** | One brief a day: news in your niche, what is working on YouTube, small-channel outliers, short-form breakouts, running stories it remembers from yesterday, and a scored plan of what to make. | a free YouTube key | `/content-os:morning-intel` |
-| **Outlier radar** | Finds videos and Shorts from channels under 100k subscribers that are doing several times that channel's usual numbers. | a free YouTube key | `/content-os:outlier-radar` |
+| **Outlier radar** | Finds videos and Shorts from channels under 100k subscribers that are doing several times that channel's usual numbers, and lays them out on a page with thumbnails and a bar for how far above usual each one is. | a free YouTube key | `/content-os:outlier-radar` |
 | **Script** | Writes a 30 to 60 second short, or a long-form outline with a word-for-word hook. Checks every number at its source the day it writes. Comes with the hook bank. | nothing | `/content-os:script <idea>` |
 | **Trial reels** | Posts several versions of one video to Instagram as trial reels, after you approve the caption. Dry run first, every time. | your Instagram connected | `/content-os:trial-reels` |
 | **Tool post** | A written companion for the thing your video covers, and the comment keyword that sends people to it. | nothing: a template you edit | `/content-os:tool-post` |
@@ -134,7 +134,7 @@ hook-bank.md     opening patterns and your results
 templates/       tool-post.md and crosspost.md, yours to edit
 briefs/          one morning brief per day
 scripts/         what you recorded from
-radar/           one outlier report per day
+radar/           one outlier report per day, as a page to read and a file the brief uses
 posts/           what was posted where, plus drafts and checklists
 dashboard.html   everything on one page
 ```

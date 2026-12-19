@@ -57,7 +57,8 @@
     "subs_max": 100000,
     "ratio": 1.5,
     "shorts_ratio": 3.0,
-    "shorts_min_views": 5000
+    "shorts_min_views": 5000,
+    "page_language": "en"
   },
   "intel": {
     "sources": {

@@ -21,6 +21,13 @@ If it says there is no profile or no key, run `/content-os:setup`. It takes unde
 `<workspace>/radar/YYYY-MM-DD.md`. It only reports what it has not reported before, so a second run the same
 day usually shows less.
 
+Every run also rebuilds **the page**, `<workspace>/radar/YYYY-MM-DD.html`, from the whole day's report: one row
+per video with its thumbnail, channel, views, and a bar for how far above usual it is, with switches for long
+videos or Shorts, language, and sort order. The run prints its path on the `page:` line. **Open it for the
+creator** (`start "" "<path>"` on Windows, `open "<path>"` on a Mac, `xdg-open` on Linux) and tell them where it
+is. The page is what they look at; the markdown file is what the morning brief reads. To rebuild a day's page
+without a new scan: `python "${CLAUDE_PLUGIN_ROOT}/scripts/radar_page.py" <YYYY-MM-DD>`.
+
 Then tell the creator what it found, in plain words: the three to five most interesting results, each with who
 made it, what it is about, the views, and how far above that channel's usual it is. Say what the results have
 in common when two or more share a topic or an opening. A result marked "possible paid views" (huge views, a
@@ -53,5 +60,7 @@ All of it is in the workspace's `profile.json`:
   If good videos are being dropped as off-topic, a term is missing.
 - `radar.subs_max`, `radar.ratio`, `radar.shorts_ratio`, `radar.shorts_min_views`: how small "small" is and how
   far above usual counts.
+- `radar.page_language`: `"en"` opens the page on English titles only; `"all"` on everything. The radar itself
+  searches every language either way.
 
 Change these with the creator, say what each change will do, and run the radar again to show the difference.
