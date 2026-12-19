@@ -522,6 +522,9 @@ def write_report(outliers: list[dict], now: datetime, note: str | None,
 # ---------------- Main ----------------
 
 def main() -> None:
+    if common.get(PROFILE, "modules.outlier_radar", True) is False:
+        print("radar: off (modules.outlier_radar)")
+        return
     now = datetime.now()
     now_s = time.time()
     if not SEED_QUERIES and not SHORTS_QUERIES:

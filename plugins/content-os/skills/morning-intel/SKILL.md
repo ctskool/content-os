@@ -29,13 +29,19 @@ through: `niche.one_line` and `niche.audience` decide what matters, `niche.exclu
 `formats` decides which half of the plan to write. If `formats.long_form` is false, skip every long-form idea;
 if `formats.shorts` is false, skip the short-form scan, the Short-Form Outliers section and the Shorts ideas.
 
+If `modules.morning_intel` is false, stop and offer to enable it through `/content-os:setup`.
+A missing flag means enabled. When the radar module or `intel.sources.radar` is off, skip the radar page
+and its recommendations. The rest of the brief still works.
+
 ## Step 1: Fetch
 
 ```
 python "${CLAUDE_PLUGIN_ROOT}/scripts/run_intel.py"
 ```
 
-It runs the outlier radar first (up to 3 minutes), then every fetcher at once, then `memory.py build`. It prints
+It runs the enabled outlier radar first (up to 3 minutes), takes a snapshot of connected accounts if
+winner check is on, then runs the fetchers together and builds memory. Collecting numbers does not run
+the winner analysis or update the hook bank. It prints
 one line per source and never fails: a dead source writes `status: error` with the reason. Each source leaves
 `<workspace>/cache/YYYY-MM-DD/<source>.json` shaped `{source, status, error, fetched_at, items}`. Status is
 `ok`, `stale` (partly worked), `error`, or `off` (switched off in the profile, or its key is missing).
@@ -137,6 +143,7 @@ See below.
 The repos this audience would care about, one line each on why, with stars per day.
 
 ## Content Plan
+[Open the visual outlier radar](../radar/YYYY-MM-DD.html)
 ### Long-form ideas, ranked by opportunity score
 3-5 ideas. Each: working title, score, the first two sentences the creator would say, which findings it rides,
 and timing (ride it now, with the date it goes stale, or evergreen).
@@ -161,6 +168,21 @@ enough to write it; say which is missing and why.
   or "new shape" when none fits.
 - Table, at most 12 rows, flukes and paid views left out: platform | creator (followers or subs) | opening line
   or title (linked) | views | multiple. Then one line counting what was skipped.
+
+### From the radar to the plan
+
+- Use the report date in the link above. Include it only when the radar ran successfully and the
+  corresponding HTML file exists. If the page is missing but today's report exists, rebuild it once with
+  `python "${CLAUDE_PLUGIN_ROOT}/scripts/radar_page.py" YYYY-MM-DD`. Never spend another search to recover a page.
+- Use `outliers.json` for long-form evidence. Under each idea supported by the radar, include the original
+  video link, channel, multiple versus that channel's usual views, and a sentence on what this creator
+  could do differently. For example, two grinder comparisons might suggest testing one grinder at three settings.
+  An idea based on news alone should cite the news. Never invent an outlier to fill a slot.
+- The cache looks back 24 hours. The page covers a calendar day. Date any evidence from yesterday.
+  Skip paid flags, stale data and failed sources when scoring. If the scan was empty, say so.
+- Read `hook-bank.md` if present before ranking ideas for either format. Skip topics already covered unless
+  there is a specific new angle. Treat a successful opening as a suggestion for the script. Never add a
+  competitor's performance to the creator's counts.
 
 ### Opportunity score (on every long-form idea)
 
@@ -217,7 +239,8 @@ Stories not seen for 14 days are archived and come back if they return.
 
 ## Step 6: Deliver
 
-In chat: the TL;DR and Today's 3 Moves, then the path to the brief. Don't paste the whole brief. If a source
+In chat: the TL;DR and Today's 3 Moves, then a link to the brief. Include a direct link to the same
+verified visual radar page when available, so the creator can open it without another scan. Don't paste the whole brief. If a source
 failed or is off, say in one line what turning it on would add (for example, a missing YouTube key means no
 YouTube Radar and no outliers) and that `/content-os:setup` fixes it.
 

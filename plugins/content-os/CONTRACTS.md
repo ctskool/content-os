@@ -34,7 +34,7 @@ profile or its key is missing). A fetcher never raises to its caller: it writes
 
 | Source | Script | Needs | Switch in profile |
 |---|---|---|---|
-| radar | `scripts/radar.py` | `YOUTUBE_API_KEY` | `intel.sources.radar` |
+| radar | `scripts/radar.py` | `YOUTUBE_API_KEY` | `modules.outlier_radar` and, for the brief, `intel.sources.radar` |
 | outliers, shorts | `scripts/intel/fetch_outliers.py` (reads the radar report) | nothing | same |
 | youtube | `scripts/intel/fetch_youtube.py` | `YOUTUBE_API_KEY` | `intel.sources.youtube` |
 | news | `scripts/intel/fetch_news.py` | nothing (RSS) | `intel.sources.news` |
@@ -43,7 +43,7 @@ profile or its key is missing). A fetcher never raises to its caller: it writes
 | memory | `scripts/intel/memory.py build` / `update` | nothing | always |
 | short_form | written by the morning-intel skill from one vidIQ connector search (Instagram and TikTok) | the vidIQ connector | `formats.shorts` |
 
-`scripts/run_intel.py` runs the radar, then the fetchers side by side, then
+`scripts/run_intel.py` runs the enabled radar, collects snapshots if winner check is enabled, runs the fetchers side by side, then
 `memory.py build`. It works the same on Windows, macOS and Linux.
 `run_intel.py --where` prints the workspace and whether it has a profile.
 
@@ -126,11 +126,13 @@ ledger says it was posted to the feed. For YouTube it is `short` or `long`.
 `scripts/collect.py` runs every collector it has the keys for
 (`collectors/youtube_stats.py`: `YOUTUBE_API_KEY` + `creator.youtube_channel_id`;
 `collectors/instagram_stats.py`: the Instagram token) and appends snapshots.
-`run_intel.py` calls it once a day; winner-check calls it before reading.
+`run_intel.py` calls it when the creator runs a brief; winner-check calls it before reading.
 
 `scripts/winner.py` reads the snapshots and the ledger. A post is read twice:
 the snapshot nearest 24 hours after posting (between 12 and 48 hours) and the
-one nearest 7 days (between 6 and 9). Posts are only ever compared with posts
+one nearest 7 days (between 6 and 9). A reading becomes available only after the
+post reaches the corresponding age. Earlier snapshots remain eligible for the
+nearest-snapshot comparison. Posts are only ever compared with posts
 of the same platform and the same `kind`. Videos are grouped by ledger `group`
 when there is one, else by identical caption or title.
 
@@ -150,6 +152,11 @@ in the plugin builds a Meta URL. `scripts/ig_post.py` posts through it;
 `collectors/instagram_stats.py` reads through it.
 
 ## The radar page
+
+When both radar switches are enabled, the content plan links to the dated HTML page when available.
+The brief uses the last 24 hours of report entries, which can span two calendar days. The page shows
+one calendar day. Only fresh, unflagged results can raise a story’s score. The HTML is for browsing.
+
 
 `scripts/radar_page.py` turns a day's radar report into `<workspace>/radar/YYYY-MM-DD.html`: one row per video
 with its thumbnail, channel, views, and how far above that channel's usual it is. `radar.py` rebuilds it at the

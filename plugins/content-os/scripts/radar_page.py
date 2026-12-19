@@ -18,7 +18,7 @@ import common
 
 LONG_RE = re.compile(
     r"^- \*\*\[(?P<title>.+)\]\((?P<url>https://youtu\.be/(?P<id>[\w-]+))\)\*\* — \*\*(?P<mult>>?[\d.]+)x\*\*"
-    r"(?: \(vel (?P<vel>>?[\d.]+)x\))? \| (?P<views>[\d.]+[kM]?) views in (?P<age>\S+) \| "
+    r"(?: \(vel (?:>?[\d.]+x|\?)\))? \| (?P<views>[\d.]+[kM]?) views in (?P<age>\S+) \| "
     r"\[(?P<channel>.+)\]\((?P<curl>\S+)\) \((?P<subs>[\d.]+[kM]?) subs\) \| via (?P<via>.+)$")
 SHORT_RE = re.compile(
     r"^- \[(?P<title>.+)\]\((?P<url>https://www\.youtube\.com/shorts/(?P<id>[\w-]+))\) \| \*\*(?P<mult>>?[\d.]+)x\*\* \| "

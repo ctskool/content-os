@@ -80,7 +80,10 @@ def kw_match(kw: str, text: str) -> bool:
 
 
 def items(source: str) -> list[dict]:
-    return [i for i in load_cache(source).get("items", []) if isinstance(i, dict)]
+    cache = load_cache(source)
+    if source in ("outliers", "shorts") and cache.get("status") != "ok":
+        return []
+    return [i for i in cache.get("items", []) if isinstance(i, dict) and not i.get("paid_flag")]
 
 
 def corpus() -> dict[str, list[str]]:

@@ -5,7 +5,7 @@
 
 Appends one line per post to <workspace>/state/stats.jsonl (shape: CONTRACTS.md, "Posts and numbers").
 Prints one line per platform (ok with a count, off with the reason, error with the reason) and always exits 0.
-run_intel.py calls it once a day; the winner-check skill calls it before reading.
+run_intel.py calls it during a brief; the winner-check skill calls it before reading.
 """
 from __future__ import annotations
 

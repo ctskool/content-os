@@ -76,8 +76,8 @@ Then ask which best version they want crossposted. On their yes, hand that post'
 ## 3. Log it in the hook bank
 
 The hook bank is `<workspace>/hook-bank.md`. If it is missing, copy
-`${CLAUDE_PLUGIN_ROOT}/skills/script/hook-bank-template.md` there first. For every video with a 24-hour reading that
-is not in its Results log yet:
+`${CLAUDE_PLUGIN_ROOT}/skills/script/hook-bank-template.md` there first. For each video with a day or week reading, update the existing
+entry or add it once. Write “no snapshot” for a missed day-one window even if week-one data exists.
 
 1. **Find the pattern.** Use the ledger's `hook_pattern` when the tool prints one ("Hook: ..."). Otherwise read the
    opening line from the script in `<workspace>/scripts/`, or ask the creator what they said first, and match it to
@@ -104,6 +104,15 @@ yet" only when several videos point the same way, and the line says how many.
 A sponsored video is logged like any other, marked as sponsored, and left out of a pattern's count when the sponsor
 wrote the hook.
 
+## Repeat checks
+
+When a scheduled check has been explicitly configured, report only new or changed readings. Match the existing
+row by platform and post or group, date and title. Update it in place, and count each judged video once.
+If the opening cannot be identified, flag it for review instead of guessing. Keep early snapshots provisional
+until the video is at least 24 hours or 7 days old, respectively. Recheck at the next run. Report the age
+of the snapshot when it differs from the target. Never publish, crosspost or change a trial's visibility
+during an analytics run. Installing the plugin does not create a recurring job.
+
 ## 4. Show the page, if they want it
 
 `/content-os:dashboard` builds the same numbers as one page. Offer it in one line after the report.
@@ -111,5 +120,5 @@ wrote the hook.
 ## Where the loop closes
 
 - `/content-os:script` reads the hook bank before it writes a hook.
-- The morning brief reads the Results log when it writes its Shorts ideas.
+- The morning brief checks the Results log for topics already covered before it ranks ideas in either format.
 - Other creators' results never go in these counts. They are the creator's own videos only.

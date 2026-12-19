@@ -58,7 +58,9 @@ into the chat. If you do by accident, delete that key in Google's console and ma
 
 ## Step 5: Your first day
 
-- `/content-os:morning-intel` gives you today's brief and a scored list of ideas.
+- Run `/content-os:morning-intel` for one brief with a ranked content plan. If radar is enabled, open
+  **Open the visual outlier radar** inside the plan to browse the thumbnails and filters. The ideas
+  link to the original videos behind them. You can open the page again without using more search quota.
 - Pick one and type `/content-os:script` followed by the idea.
 - Record it and edit it however you edit.
 - `/content-os:trial-reels` posts your versions to Instagram as trial reels. It shows you the caption and a dry
@@ -66,8 +68,9 @@ into the chat. If you do by accident, delete that key in Google's console and ma
 - `/content-os:tool-post` writes the companion post and the comment-keyword checklist.
 - The next day, `/content-os:winner-check` tells you whether it beat your usual and logs it in your hook bank.
   It needs about eight earlier videos before it has a "usual" to compare with, and it says so until then.
-- `/content-os:crosspost` takes the winner to your other platforms, and `/content-os:dashboard` shows
-  everything on one page.
+- Confirm the version you want before `/content-os:crosspost` prepares drafts. Run `/content-os:winner-check`
+  again at seven days and open `/content-os:dashboard` to review the results. These are on-demand commands.
+  Setup does not schedule checks or posts.
 
 No Instagram connected, or winner check switched off? Just tell Claude how a video did ("the espresso short
 got 12,000 views in a day, my usual is 4,000") and it will log the result in your hook bank.

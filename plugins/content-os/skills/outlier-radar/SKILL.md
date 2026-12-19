@@ -13,11 +13,17 @@ opening is pulling, not the channel's size. The radar finds those in the creator
 
 ## Run it
 
+Check `<workspace>/profile.json` first. If `modules.outlier_radar` is false, stop and offer to enable it
+through `/content-os:setup`. The separate `intel.sources.radar` switch controls only the morning brief.
+If they just want to **see** the radar, open today's existing HTML page. If only the Markdown exists, rebuild
+the page as described below. Run a new scan for fresh results or when there is no report.
+
+
 ```
 python "${CLAUDE_PLUGIN_ROOT}/scripts/radar.py"
 ```
 
-If it says there is no profile or no key, run `/content-os:setup`. It takes under a minute and appends to
+If it says there is no profile or no key, run `/content-os:setup`. A scan appends to
 `<workspace>/radar/YYYY-MM-DD.md`. It only reports what it has not reported before, so a second run the same
 day usually shows less.
 

@@ -1,7 +1,7 @@
 {
   "name": "content-os",
   "description": "A content system for Claude Code. Eight modules you can switch on or off: morning intel, outlier radar, scripts with a hook bank that learns, trial reels, tool post, winner check, crosspost and a dashboard. Setup walks you through your own accounts.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Chase AI"
   },

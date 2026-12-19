@@ -84,7 +84,7 @@ Save the result in `profile.json` under `modules` (keys in `CONTRACTS.md`). Ever
 skips what a switched-off module would have needed, and says nothing about it.
 
 When they come back later to change this ("switch off crosspost", "turn on trial reels"), change the one flag,
-and for a module being switched on run its account step from Step 4 and its template step from Step 6.
+and for a module being switched on run its account step from Step 5 and its template step from Step 7.
 
 ## Step 3: Who you are
 
@@ -248,7 +248,8 @@ checklists into `posts/` without publishing anything.
 
 ## Step 8: First run
 
-If outlier radar is off, skip to the next step. Otherwise run the radar so they see something real:
+If outlier radar is off or the creator deferred the YouTube key, skip to the next step.
+Otherwise run the radar so they see something real:
 ```
 python "${CLAUDE_PLUGIN_ROOT}/scripts/radar.py"
 ```
@@ -258,7 +259,8 @@ far above that channel's usual. If it found nothing, say so and suggest one broa
 ## Step 9: What to type from now on
 
 End with the lines for the modules they kept, in the order of a working day, in their words where you can:
-- `/content-os:morning-intel` each morning: what happened in the niche, and a scored list of what to make.
+- `/content-os:morning-intel` on demand for one brief with a scored content plan. When radar is enabled,
+  show how to open the visual radar from that plan.
 - `/content-os:outlier-radar`: the radar on its own, any time.
 - `/content-os:script <idea>`: the words to record, short or long.
 - `/content-os:trial-reels`: post the finished versions as trial reels, after they approve the caption.

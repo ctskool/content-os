@@ -18,7 +18,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from common import cache_dir, get, home, write_result  # noqa: E402
+from common import cache_dir, get, home, radar_enabled, write_result  # noqa: E402
 
 RADAR = HERE / "radar.py"
 INTEL = HERE / "intel"
@@ -55,8 +55,8 @@ def last_line(text: str) -> str:
 
 
 def run_radar(profile: dict) -> None:
-    if get(profile, "intel.sources.radar", True) is False:
-        print("radar: off (intel.sources.radar)")
+    if not radar_enabled(profile):
+        print("radar: off in profile")
         return
     if not RADAR.exists():
         print("radar: skipped - scripts/radar.py not found")
@@ -108,6 +108,9 @@ def main() -> None:
         return
     profile = json.loads(profile_path.read_text(encoding="utf-8"))
     print(f"workspace: {ws}")
+    if get(profile, "modules.morning_intel", True) is False:
+        print("morning intel: off (modules.morning_intel)")
+        return
     run_radar(profile)
     run_collect()
     start = time.time()

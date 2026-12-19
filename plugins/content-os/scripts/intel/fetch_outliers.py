@@ -13,7 +13,7 @@ runs from the last WINDOW_HOURS hours. Two cache files come out:
 
 Status: ok (0 items is a real answer: the radar ran and found nothing new),
 stale (no radar run in the last FRESH_HOURS hours, so today's radar failed),
-off (intel.sources.radar is false).
+off (module or brief source disabled).
 """
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import get, home, load_profile, write_result  # noqa: E402
+from common import home, load_profile, radar_enabled, write_result  # noqa: E402
 
 WINDOW_HOURS = 24
 FRESH_HOURS = 12  # the radar runs right before this script, so an older run means it failed
@@ -63,9 +63,9 @@ def common_fields(m: re.Match, run_dt: datetime | None) -> dict:
 
 def main() -> None:
     profile = load_profile()
-    if get(profile, "intel.sources.radar", True) is False:
+    if not radar_enabled(profile):
         for source in ("outliers", "shorts"):
-            write_result(source, "off", [], "switched off in profile (intel.sources.radar)")
+            write_result(source, "off", [], "switched off in profile (modules.outlier_radar or intel.sources.radar)")
         return
     radar_dir = home() / "radar"
     now = datetime.now()
@@ -101,7 +101,7 @@ def main() -> None:
             if b:
                 items.append({**common_fields(b, run_dt),
                               "url": f"https://youtu.be/{b['id']}",
-                              "velocity": (b["vel"] + "x") if b["vel"] else None})
+                              "velocity": (b["vel"] + "x") if b["vel"] not in (None, "?") else None})
 
     if fresh_runs == 0:
         note = ("no radar report for today or yesterday" if files_seen == 0

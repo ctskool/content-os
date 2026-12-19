@@ -13,6 +13,11 @@ and will every number they say out loud hold up.
 `<workspace>/profile.json` first for the niche, the audience and the call to action. If there is no profile,
 tell them to run `/content-os:setup` and stop.
 
+If `modules.script` is false, stop and offer to enable it through `/content-os:setup`.
+For either format, read `hook-bank.md` if it exists. When the creator picks a ranked idea, carry its
+sources and angle into the draft. Check them again before recording. For a long video, label the opening
+pattern alongside the spoken hook so the results can be traced back to it.
+
 ## Read the source today
 
 Counts, prices and "came out yesterday" go stale in a day. Read the article, the product page or the repo

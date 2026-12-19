@@ -74,6 +74,12 @@ def get(profile: dict, dotted: str, default=None):
     return default if node in (None, "", [], {}) else node
 
 
+def radar_enabled(profile: dict) -> bool:
+    """The standalone module and its inclusion in the morning brief are separate choices."""
+    return (get(profile, "modules.outlier_radar", True) is not False
+            and get(profile, "intel.sources.radar", True) is not False)
+
+
 def today() -> str:
     return datetime.now().strftime("%Y-%m-%d")
 

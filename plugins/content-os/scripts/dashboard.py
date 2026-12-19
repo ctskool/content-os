@@ -80,7 +80,7 @@ def build(ws: Path | None = None) -> tuple[Path, int]:
             posted=d["posted"], due=due, versions=d["versions"], hook=d["hook_pattern"],
             v24=(d.get("best") or {}).get("views"), at24=lane(main24), at7=at7,
             stayed_trial=(d["platform"] == "instagram" and d["kind"] == "trial" and not any(r["lane"] == "feed" for r in d["rows"])
-                          and d["age_h"] >= winner.WEEK[0]),
+                          and d["age_h"] >= 168),
             skip=d.get("skip"), keep=d.get("keep"), usual_skip=d.get("usual_skip"),
             state=c["state"], label=c["label"], x=c.get("x"), on=c.get("on"), lane=c.get("lane"), at=c.get("at"),
             lead=part["views"] if part else None, late=c.get("late", False), early_only=c.get("early_only", False),

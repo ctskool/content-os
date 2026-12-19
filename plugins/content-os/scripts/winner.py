@@ -55,7 +55,7 @@ DAY = (12, 48)          # hours after posting that count as "the 24-hour read"
 WEEK = (144, 216)       # and as "the 7-day read" (6 to 9 days), nearest 168 h
 BASE_DAYS = (30, 90)    # how far back "usual" looks: 30 days, or 90 when 30 holds too few videos
 BASE_MIN = 8            # fewer comparable videos than this and there is no usual
-DUE = (6, 10)           # days old: a video whose 7-day read is due now (shown whatever --days says)
+DUE = (7, 10)           # days old: a video whose 7-day read is due now (shown whatever --days says)
 PLATFORMS = {"instagram": "Instagram", "youtube": "YouTube"}
 YT_LANE = {"short": "Short", "long": "long video"}
 
@@ -126,7 +126,8 @@ def load(ws: Path | None = None, now: datetime | None = None) -> list[dict]:
     by_link = {link_key(r.get("permalink")): r for r in ledger if r.get("permalink")}
     groups = collections.defaultdict(list)
     for s in snaps:
-        if s.get("platform") in PLATFORMS and s.get("id") and parse_ts(s.get("at")):
+        at = parse_ts(s.get("at"))
+        if s.get("platform") in PLATFORMS and s.get("id") and at and at <= now:
             groups[(s["platform"], str(s["id"]))].append(s)
     uses_trials = (any(s.get("platform") == "instagram" and s.get("on_feed") is False for s in snaps)
                    or any(r["platform"] == "instagram" and r.get("kind") == "trial" for r in ledger))
@@ -160,8 +161,11 @@ def load(ws: Path | None = None, now: datetime | None = None) -> list[dict]:
             posted_as = posted_as if posted_as in YT_LANE else "long"
             on_feed, lane = False, posted_as
         title = (first_line(last.get("title")) or first_line((led or {}).get("caption")))[:120]
+        # Keep early samples for the nearest-snapshot comparison, but wait until the checkpoint.
+        age = now - posted
         posts.append(_post(platform, pid, posted, now, title, led, posted_as, lane, on_feed, last.get("permalink"),
-                           reading(aged, DAY, 24), reading(aged, WEEK, 168),
+                           reading(aged, DAY, 24) if age >= timedelta(days=1) else None,
+                           reading(aged, WEEK, 168) if age >= timedelta(days=7) else None,
                            sorted((round(a, 1), int(s["views"])) for a, s in aged if s.get("views") is not None and 0 <= a <= 220),
                            max((int(s["views"]) for _, s in aged if s.get("views") is not None), default=None)))
     for led in ledger:                              # posted, but never collected yet
@@ -551,7 +555,12 @@ def show(vs, posts):
             line += f". Also on {', '.join(PLATFORMS.get(p, p) for p in d['elsewhere'])}"
         print(line)
         if not d.get("best"):
-            print(f"  not due yet: no reading 12 to 48 hours after posting so far (it is {d['age_h']:.0f} hours old)")
+            if d["age_h"] < 24:
+                print(f"  24 hours: not due yet ({d['age_h']:.1f} hours old)")
+            else:
+                print("  24 hours: no snapshot between 12 and 48 hours after posting.")
+            if d["final"]:
+                print(lane_line(d["final"]))
             continue
         many = d["versions"] > 1
         for r in sorted((r for r in d["rows"] if r.get("views") is not None), key=lambda r: -r["views"]):
@@ -572,7 +581,7 @@ def show(vs, posts):
         if d["final"]:
             print(lane_line(d["final"]))
         elif d["platform"] == "instagram" and d["kind"] == "trial" and not any(r["lane"] == "feed" for r in d["rows"]):
-            if d["age_h"] >= WEEK[0]:
+            if d["age_h"] >= 168:
                 print("  7 days: no version reached the feed; it stayed a trial.")
         elif d["week_due_now"]:
             print("  7 days: due now, but there is no reading 6 to 9 days after posting yet. Collect again.")
