@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 540" width="1240" height="540" role="img" aria-labelledby="t d">
+<title id="t">The Content OS loop</title>
+<desc id="d">Fifteen steps in three rows. Find and plan: morning intel, outlier radar, hook bank, content plan, pick the topic. Make: script and hooks, record, build the edit, approve, variants. Post and learn: trial reels, tool post, winner check, crosspost, why it won. Why it won feeds back into the hook bank and the content plan.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a5750"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff6a3d"/></marker></defs>
+<rect width="1240" height="540" fill="#0d0d0c"/>
+<text x="28" y="134.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#8f8b82">Find and plan</text>
+<rect x="156" y="96" width="180" height="68" fill="#ebe8e0"/>
+<text x="246.0" y="125" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Morning intel</text>
+<text x="246.0" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">/morning-intel</text>
+<line x1="341" y1="130.0" x2="365" y2="130.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="370" y="96" width="180" height="68" fill="#ebe8e0"/>
+<text x="460.0" y="125" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Outlier radar</text>
+<text x="460.0" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">/outlier-radar</text>
+<line x1="555" y1="130.0" x2="579" y2="130.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="584" y="96" width="180" height="68" fill="#ebe8e0"/>
+<text x="674.0" y="125" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Hook bank</text>
+<text x="674.0" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">hook-bank.md</text>
+<line x1="769" y1="130.0" x2="793" y2="130.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="798" y="96" width="180" height="68" fill="#ebe8e0"/>
+<text x="888.0" y="125" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Content plan</text>
+<text x="888.0" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">in the brief</text>
+<line x1="983" y1="130.0" x2="1007" y2="130.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1012" y="96" width="180" height="68" fill="#ff6a3d"/>
+<text x="1102.0" y="125" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Pick the topic</text>
+<text x="1102.0" y="146" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#5c2410">you</text>
+<path d="M1102.0 169V200.0H246.0V231" fill="none" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="28" y="274.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#8f8b82">Make</text>
+<rect x="156" y="236" width="180" height="68" fill="#ebe8e0"/>
+<text x="246.0" y="265" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Script and hooks</text>
+<text x="246.0" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">/script</text>
+<line x1="341" y1="270.0" x2="365" y2="270.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="370" y="236" width="180" height="68" fill="#ff6a3d"/>
+<text x="460.0" y="265" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Record</text>
+<text x="460.0" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#5c2410">you</text>
+<line x1="555" y1="270.0" x2="579" y2="270.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="584.5" y="236.5" width="179" height="67" fill="none" stroke="#5a5750" stroke-dasharray="5 4"/>
+<text x="674.0" y="265" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#b9b5ab">Build the edit</text>
+<text x="674.0" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f8b82">claude-edit</text>
+<line x1="769" y1="270.0" x2="793" y2="270.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="798" y="236" width="180" height="68" fill="#ff6a3d"/>
+<text x="888.0" y="265" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Approve</text>
+<text x="888.0" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#5c2410">you</text>
+<line x1="983" y1="270.0" x2="1007" y2="270.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1012.5" y="236.5" width="179" height="67" fill="none" stroke="#5a5750" stroke-dasharray="5 4"/>
+<text x="1102.0" y="265" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#b9b5ab">Variants</text>
+<text x="1102.0" y="286" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8f8b82">claude-edit</text>
+<path d="M1102.0 309V340.0H246.0V371" fill="none" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="28" y="414.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#8f8b82">Post and learn</text>
+<rect x="156" y="376" width="180" height="68" fill="#ebe8e0"/>
+<text x="246.0" y="405" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Trial reels</text>
+<text x="246.0" y="426" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">/trial-reels</text>
+<line x1="341" y1="410.0" x2="365" y2="410.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="370" y="376" width="180" height="68" fill="#ebe8e0"/>
+<text x="460.0" y="405" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Tool post</text>
+<text x="460.0" y="426" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">/tool-post</text>
+<line x1="555" y1="410.0" x2="579" y2="410.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="584" y="376" width="180" height="68" fill="#ebe8e0"/>
+<text x="674.0" y="405" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Winner check</text>
+<text x="674.0" y="426" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">/winner-check</text>
+<line x1="769" y1="410.0" x2="793" y2="410.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="798" y="376" width="180" height="68" fill="#ebe8e0"/>
+<text x="888.0" y="405" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Crosspost</text>
+<text x="888.0" y="426" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">/crosspost</text>
+<line x1="983" y1="410.0" x2="1007" y2="410.0" stroke="#5a5750" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="1012" y="376" width="180" height="68" fill="#ebe8e0"/>
+<text x="1102.0" y="405" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#0d0d0c">Why it won</text>
+<text x="1102.0" y="426" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#55524b">back to the bank</text>
+<path d="M1197 410.0H1218V52H674.0V91" fill="none" stroke="#ff6a3d" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ao)"/>
+<path d="M888.0 52V91" fill="none" stroke="#ff6a3d" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#ao)"/>
+<text x="640" y="56" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#ff6a3d">what worked feeds the next script and the next plan</text>
+<rect x="156" y="492" width="16" height="16" fill="#ebe8e0"/>
+<text x="182" y="505" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#8f8b82">in this plugin</text>
+<rect x="316.79999999999995" y="492" width="16" height="16" fill="#ff6a3d"/>
+<text x="342.79999999999995" y="505" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#8f8b82">you</text>
+<rect x="387.9" y="492.5" width="15" height="15" fill="none" stroke="#5a5750" stroke-dasharray="4 3"/>
+<text x="413.4" y="505" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#8f8b82">the editor, its own repo</text>
+</svg>

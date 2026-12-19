@@ -1,0 +1,7 @@
+{
+  "name": "content-os",
+  "description": "A content system for Claude Code. Setup builds your profile and connects your accounts; then a morning brief, an outlier radar, a hook bank and a script writer take you from 'what happened in my niche' to words you can record.",
+  "version": "0.1.0",
+  "author": { "name": "Chase AI" },
+  "keywords": ["content", "youtube", "shorts", "instagram", "research", "scripts", "hooks"]
+}

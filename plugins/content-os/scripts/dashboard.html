@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content results</title>
+<style>
+/* Dark and plain: near-black paper, off-white ink, one orange, square corners, hairline and dashed rules, no shadows.
+   System fonts only, so the page opens from disk with no network. */
+:root{
+  color-scheme:dark;
+  --paper:#0d0d0c; --panel:#141413; --ink:#ebe8e0; --soft:#c3bfb6; --gray:#9a968d; --dim:#858179;
+  --rule:#2a2927; --rule2:#3d3b37; --mute:#5e5a53; --ember:#ff6a3d;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+::selection{background:var(--ember);color:#111}
+main{padding-inline:clamp(16px,3vw,40px);padding-bottom:72px}
+.wrap{max-width:1440px;margin-inline:auto}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.num{font-family:var(--sans);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+a{color:var(--ink);text-underline-offset:4px}
+
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-block:18px;border-bottom:1px dashed var(--rule);font:400 13px/1.2 var(--mono)}
+.mark{font-weight:600;font-size:16px}
+.mark span{font-weight:400;font-size:13px;color:var(--dim);margin-left:14px}
+.segs{display:flex;flex-wrap:wrap;gap:6px 22px}
+.seg{display:flex;gap:2px}
+.seg button{border:0;background:none;min-height:34px;padding:0 12px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.seg button:hover{text-decoration:underline;text-underline-offset:5px}
+.seg button[aria-pressed=true]{background:var(--ember);color:#111;font-weight:500;text-decoration:none}
+
+.hello{margin:clamp(40px,6vw,76px) 0 18px;font:500 14px/1.4 var(--mono);color:var(--gray)}
+h1{margin:0;max-width:15em;font-size:clamp(34px,5.2vw,64px);font-weight:600;line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.lede{margin:22px 0 0;max-width:38em;font-size:18px;line-height:1.55;color:var(--gray)}
+.lede b{color:var(--ink);font-weight:600}
+
+/* the field: every video as a tile, lifted above or sunk below "your usual" */
+.field{position:relative;margin-top:clamp(28px,4vw,48px);overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:var(--rule2) transparent}
+.field-in{position:relative}
+.tick{position:absolute;left:96px;right:0;height:0;border-top:1px solid var(--rule)}
+.tick.usual{border-top:1px dashed var(--dim)}
+.gutter{position:sticky;left:0;width:96px;background:var(--paper);z-index:5}
+.gutter span{position:absolute;right:14px;white-space:nowrap;color:var(--dim);font:400 12px/20px var(--mono)}
+.gutter span.usual{color:var(--ink)}
+.tile{position:absolute;border:1px solid var(--rule);padding:6px;background:var(--panel);cursor:pointer;text-align:left;overflow:visible;color:var(--gray)}
+.tile .pf{display:block;font:600 11px/1 var(--mono);color:var(--dim)}
+.tile .tt{display:block;margin-top:6px;font:400 11px/1.25 var(--sans);overflow:hidden;max-height:calc(100% - 22px)}
+.tile:hover,.tile:focus-visible{z-index:3;border-color:var(--ink);color:var(--ink)}
+.tile.win{z-index:2;border-color:transparent;outline:2px solid var(--ember);outline-offset:3px;color:var(--ink)}
+.tile.win .pf{color:var(--ember)}
+.tile.ghost{opacity:.4}
+.tile.ghost:hover,.tile.ghost:focus-visible{opacity:1}
+.cap{position:absolute;left:50%;top:calc(100% + 13px);transform:translateX(-50%);text-align:center;white-space:nowrap;pointer-events:none}
+.cap b{display:block;font:600 21px/1 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.cap i{display:block;font:normal 400 11px/1.3 var(--mono);color:var(--dim);margin-top:5px}
+.tile.ghost .cap b{font:400 12px/1.4 var(--mono);letter-spacing:0;color:var(--dim)}
+.field.tight .cap b{font-size:15px}
+.field.tight .cap i,.field.tight .tt{display:none}
+.dlab{position:absolute;bottom:0;color:var(--dim);font:400 11px/1 var(--mono);white-space:nowrap}
+.empty{color:var(--gray);padding:40px 0;margin:0}
+.bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;margin:14px 0 0;padding:11px 0 0;border-top:1px solid var(--rule);font:400 11.5px/1.5 var(--mono);color:var(--dim)}
+.bar span:first-child::before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;background:var(--dim)}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 48px;margin-top:clamp(48px,6vw,72px);border-top:1px solid var(--rule)}
+.stat{margin:0;padding-top:26px}
+.stat b{display:block;font:600 clamp(38px,4.4vw,58px)/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:10px;font:400 13px/1.4 var(--mono);color:var(--gray)}
+.stat em{display:block;margin-top:10px;font-style:normal;font-size:14.5px;line-height:1.5;color:var(--dim)}
+
+section{margin-top:clamp(64px,8vw,104px);padding-top:clamp(56px,7vw,96px);border-top:1px dashed var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:end;gap:18px 48px;margin-bottom:clamp(28px,4vw,44px)}
+h2{margin:0;max-width:14em;font-size:clamp(30px,4.2vw,52px);font-weight:600;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+.head p{margin:0;max-width:32em;font-size:17px;line-height:1.55;color:var(--gray)}
+
+.long{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(32px,5vw,72px);align-items:start}
+.frame{border:1px solid var(--rule);background:var(--panel)}
+.frame .plot{padding:18px 18px 6px}
+.frame .bar{margin:0;padding:10px 14px}
+svg{display:block;overflow:visible}
+#growth svg{width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 6px;font:400 12px/1.4 var(--mono);color:var(--gray)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:18px;height:0;border-top:2px solid var(--mute);display:inline-block}
+.legend i.win{border-color:var(--ember)}
+.gl{stroke:var(--rule);stroke-width:1}
+.ax{fill:var(--dim);font:400 11px var(--mono)}
+.ref{stroke:var(--dim);stroke-width:1;stroke-dasharray:4 4}
+.reft{fill:var(--ink);font:400 11.5px var(--mono)}
+.g{fill:none;stroke:var(--mute);stroke-width:1.1;opacity:.75;stroke-linejoin:round}
+.g.none,.g.wait,.g.pending{opacity:.4}
+.g.win{stroke:var(--ember);stroke-width:1.8;opacity:1}
+.g.hot{stroke:var(--ink);stroke-width:2.4;opacity:1}
+.endl{fill:var(--ink);font:600 12.5px var(--sans)}
+.endl tspan{fill:var(--gray);font:400 11px var(--mono)}
+.lead{stroke:var(--rule2);stroke-width:1}
+.hotdot{fill:var(--ink);stroke:var(--panel);stroke-width:2}
+.tree{font:400 14px/1 var(--mono)}
+.tree .root{margin:0 0 6px;color:var(--gray)}
+.tree ol{margin:0;padding:0;list-style:none}
+.tree li{position:relative;display:grid;grid-template-columns:3ch minmax(0,1fr);align-items:baseline;gap:0 12px;padding-left:44px;line-height:2.1}
+.tree li::before{content:"";position:absolute;left:4px;top:0;bottom:0;border-left:1px solid var(--mute)}
+.tree li::after{content:"";position:absolute;left:4px;top:1.05em;width:26px;border-top:1px solid var(--mute)}
+.tree li:last-child::before{bottom:auto;height:1.05em}
+.tree .n{text-align:right;font-weight:600}
+.tree .n.on{color:var(--ember)}
+.tree .d{grid-column:2;color:var(--dim);font-size:12.5px;line-height:1.5;padding-bottom:8px}
+.call p{margin:22px 0 0;font-size:16px;line-height:1.6;color:var(--soft)}
+.call p.first{padding-top:22px;border-top:1px dashed var(--rule)}
+.call p b{color:var(--ink);font-weight:600}
+
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font:400 12px/1.4 var(--mono);color:var(--dim);text-align:left;padding:0 14px 12px 0;border-bottom:1px solid var(--rule2);white-space:nowrap}
+th button{border:0;background:none;padding:0;cursor:pointer}
+th button:hover{color:var(--ink)}
+th[aria-sort] button{color:var(--ink);font-weight:500}
+th[aria-sort=descending] button::after{content:" \2193"}
+th[aria-sort=ascending] button::after{content:" \2191"}
+td{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule);vertical-align:middle}
+th.r,td.r{text-align:right}
+th:last-child,td:last-child{padding-right:0}
+td.nw{white-space:nowrap}
+tr.row:hover td{background:var(--panel)}
+.vcell{min-width:170px;max-width:300px}
+.title{display:block;border:0;background:none;padding:0;text-align:left;font-weight:600;font-size:15.5px;line-height:1.3;cursor:pointer}
+.title:hover{text-decoration:underline;text-underline-offset:4px}
+.q{color:var(--gray);font-size:13px;margin-top:4px}
+.sub{display:block;margin-top:3px;font:400 11.5px/1.4 var(--mono);color:var(--dim);white-space:nowrap}
+td .num{font-size:20px;line-height:1.1}
+td.date{font:400 13px/1.4 var(--mono);white-space:nowrap}
+.spark{width:104px;height:30px}
+.spark path{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linejoin:round}
+.spark rect{fill:var(--mute)}
+.win .spark path{stroke:var(--ember)} .win .spark rect{fill:var(--ember)}
+.dv{position:relative;display:inline-block;width:92px;height:8px;vertical-align:middle;margin-right:12px}
+.dv::before{content:"";position:absolute;left:50%;top:-5px;bottom:-5px;width:1px;background:var(--rule2)}
+.dv i{position:absolute;top:0;height:8px;background:var(--mute)}
+.dv i.up{left:calc(50% + 1px)}
+.dv i.down{right:50%}
+.win .dv i{background:var(--ember)}
+.chip{display:inline-flex;align-items:center;gap:9px;font:400 12.5px/1.4 var(--mono);color:var(--gray);white-space:nowrap}
+.chip::before{content:"";width:8px;height:8px;background:var(--mute);flex:none}
+.chip.win{color:var(--ink);font-weight:500}
+.chip.win::before{background:var(--ember)}
+.chip.none::before,.chip.wait::before,.chip.pending::before{background:none;box-shadow:inset 0 0 0 1px var(--dim)}
+tr.detail td{padding:0 0 30px;background:none;border-bottom:1px solid var(--rule)}
+.open{margin-top:-1px;padding:clamp(18px,2.4vw,28px);border:1px solid var(--rule);background:var(--panel)}
+.why{color:var(--soft);font-size:16px;line-height:1.6;max-width:46em;margin:0 0 22px}
+.versions{display:flex;gap:18px;flex-wrap:wrap}
+.ver{width:150px;padding:12px;border:1px solid var(--rule);font:400 11.5px/1.6 var(--mono);color:var(--dim)}
+.ver.lead{border-color:var(--ink)}
+.ver strong{display:block;color:var(--ink);font-weight:500;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ver .num{display:block;color:var(--ink);font-size:22px;line-height:1.2;margin-top:4px}
+.ver .l{display:block}
+.ver a{display:inline-block;margin-top:6px}
+
+.pats{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(32px,5vw,72px);border-top:1px solid var(--rule)}
+.pat{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;gap:4px 24px;padding:17px 0;border-bottom:1px solid var(--rule);align-items:start}
+.pat strong{font:500 14px/1.4 var(--mono)}
+.pat span.shape{grid-column:1;color:var(--soft);font-size:15px;line-height:1.5}
+.pat .score{grid-row:1 / -1;grid-column:2;align-self:center;display:flex;align-items:center;gap:14px;justify-content:flex-end}
+.pat .score b{font:500 13px/1 var(--mono);min-width:6ch;text-align:right;white-space:nowrap}
+.pips{display:inline-flex;flex-wrap:wrap;gap:4px;max-width:170px}
+.pip{width:11px;height:11px;box-shadow:inset 0 0 0 1px var(--mute)}
+.pip.on{background:var(--ember);box-shadow:none}
+.pat em{grid-column:1;font:normal 400 11.5px/1.5 var(--mono);color:var(--dim)}
+.untested{margin:26px 0 0;max-width:46em;font-size:16px;line-height:1.6;color:var(--gray)}
+.untested b{color:var(--ink);font-weight:600}
+footer{margin-top:clamp(64px,8vw,104px);padding-top:24px;border-top:1px dashed var(--rule);font:400 12px/1.7 var(--mono);color:var(--dim)}
+footer p{margin:0 0 8px;max-width:96ch}
+code{font-family:var(--mono);color:var(--gray)}
+
+#tip{position:fixed;z-index:9;display:none;pointer-events:none;background:var(--panel);border:1px solid var(--rule2);padding:14px 16px;max-width:320px;font:400 11.5px/1.6 var(--mono);color:var(--gray)}
+#tip b{display:block;font:600 20px/1.15 var(--sans);letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+#tip div:first-of-type{font:400 14px/1.4 var(--sans);color:var(--ink);margin-bottom:6px}
+.svgns{position:absolute;width:0;height:0}
+
+.meta{display:none}
+@media (max-width:1100px){
+  table,tbody{display:block}
+  thead{display:none}
+  tr.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:20px 0;border-bottom:1px solid var(--rule)}
+  tr.row:first-child{border-top:1px solid var(--rule)}
+  tr.row td{border:0;padding:0;text-align:left;background:none !important}
+  tr.row td:nth-child(1){grid-column:1 / -1}
+  tr.row td:nth-child(2),tr.row td:nth-child(3),tr.row td:nth-child(8){display:none}
+  tr.row td[data-label]::before{content:attr(data-label);display:block;font:400 11px/1.4 var(--mono);color:var(--dim);margin-bottom:5px;white-space:nowrap}
+  .vcell{max-width:none;min-width:0}
+  .meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:10px;font:400 11.5px/1.4 var(--mono);color:var(--dim)}
+  .dv{width:48px;margin-right:8px}
+  tr.detail{display:block}
+  tr.detail td{display:block;padding:0 0 26px}
+  .long{grid-template-columns:1fr}
+  .head{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:0 32px}
+  .stat:nth-child(n+3){margin-top:30px;border-top:1px solid var(--rule)}
+  .pats{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg class="svgns" aria-hidden="true" id="ns"></svg>
+<main><div class="wrap">
+  <div class="nav">
+    <div class="mark">content os<span>results</span></div>
+    <div class="segs"><div class="seg" role="group" aria-label="Which platform" id="plat"></div><div class="seg" role="group" aria-label="How far back to look" id="range"></div></div>
+  </div>
+  <p class="hello" id="stamp"></p>
+  <h1 id="say"></h1>
+  <p class="lede" id="lede"></p>
+  <div class="field" id="field"></div>
+  <p class="bar"><span id="fieldnote"></span><span id="fieldside"></span></p>
+  <div class="stats" id="stats"></div>
+
+  <section>
+    <div class="head"><h2>Every video.</h2><p id="tnote"></p></div>
+    <div class="tablewrap"><table id="table"></table></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>The first 7 days.</h2><p id="longh"></p></div>
+    <div class="long">
+      <div class="frame">
+        <div class="plot">
+          <div class="legend"><span><i class="win"></i>Beat your usual</span><span><i></i>Every other video</span></div>
+          <div id="growth"></div>
+        </div>
+        <p class="bar"><span>views on a log scale</span><span id="growthside"></span></p>
+      </div>
+      <div class="call" id="call"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Hook patterns.</h2><p>How each way of opening a video has done, from the Patterns table in your hook bank. One block is one video, and a filled block is one that beat your usual.</p></div>
+    <div class="pats" id="pats"></div>
+    <p class="untested" id="untested"></p>
+  </section>
+
+  <footer>
+    <p>Each post is read twice: about 24 hours after it went up and about 7 days after. Posts are only compared with posts of the same platform and the same kind, at the same age: Instagram trial versions with trial versions, the version on your feed with other feed versions, Shorts with Shorts, long videos with long videos.</p>
+    <p>“Your usual” is the middle of your other videos of that kind from the 30 days before (90 when 30 days hold fewer than 8). A video beats your usual by landing in the top quarter. With fewer than 8 earlier videos there is no usual, and the page says so instead of guessing.</p>
+    <p>Rebuild this page with <code>/content-os:dashboard</code>.</p>
+  </footer>
+</div></main>
+<div id="tip" role="status"></div>
+
+<script>
+const D = __DATA__;
+const NOW = new Date(D.now), DAY = 864e5, NS = document.getElementById('ns').namespaceURI;
+const $ = s => document.querySelector(s);
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in a || {}) { const v = a[k]; if (v == null || v === false) continue;
+    if (k === 'class') e.className = v; else if (k === 'style') e.style.cssText = v;
+    else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v); }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+function s(tag, a, ...kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in a || {}) if (a[k] != null) e.setAttribute(k, a[k]);
+  for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(c));
+  return e;
+}
+const fmt = n => n == null ? '–' : Math.round(n).toLocaleString('en-US');
+const compact = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n));
+const xf = x => x == null ? '' : (x >= 10 ? Math.round(x) : x >= 1 ? Math.round(x * 10) / 10 : Math.round(x * 100) / 100) + 'x';
+const dayOf = t => new Date(t).toLocaleDateString('en-US', {month: 'short', day: 'numeric'});
+const short = (t, n) => { t = (t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t; const c = t.slice(0, n), cut = c.lastIndexOf(' '); return (cut >= n * 0.55 ? c.slice(0, cut) : c).replace(/[ ,.:;]+$/, '') + '…'; };
+const median = a => { a = a.filter(x => x != null).sort((p, q) => p - q); return a.length ? (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : null; };
+const sum = a => a.reduce((p, q) => p + (q || 0), 0);
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const PF = {instagram: 'Instagram', youtube: 'YouTube'}, PFS = {instagram: 'IG', youtube: 'YT'};
+const judgedOf = v => v.state === 'win' || v.state === 'rest';
+// The noun for one lane, as in "your usual for ___".
+const noun = l => !l ? '' : l.lane === 'trial versions' ? 'a trial version' : l.lane === 'feed version' ? (l.at === '24 hours' ? 'a reel posted straight to your feed' : 'a feed version') : 'a ' + l.lane;
+const where = v => v.lane === 'feed version' ? 'on your feed' : v.lane === 'trial versions' ? 'on trial' : v.lane === 'Short' ? 'as a Short' : 'as a long video';
+
+D.videos.forEach(v => {
+  v.reels.forEach(r => { let m = 0; r.series = r.series.map(([hh, y]) => [hh, m = Math.max(m, y)]); });
+  v.t = new Date(v.posted);
+  v.top = v.reels.find(r => r.id === v.top_id) || v.reels[0];
+});
+const state = {range: 7, platform: 'all', sort: 't', dir: -1, open: new Set()};
+const pick = () => D.videos.filter(v => state.platform === 'all' || v.platform === state.platform);
+const inRange = () => pick().filter(v => !state.range || NOW - v.t <= state.range * DAY);
+const whenText = () => state.range === 7 ? 'this week' : state.range === 30 ? 'in the last 30 days' : 'since ' + dayOf(D.first);
+
+/* tooltip */
+const tip = $('#tip');
+function showTip(target, big, rows) {
+  tip.textContent = '';
+  tip.append(h('b', null, big), ...rows.filter(Boolean).map(r => h('div', null, r)));
+  tip.style.display = 'block';
+  const r = target.getBoundingClientRect ? target.getBoundingClientRect() : target;
+  let x = r.right + 12, y = r.top;
+  if (x + tip.offsetWidth > innerWidth - 8) x = r.left - tip.offsetWidth - 12;
+  if (x < 8) x = 8;
+  if (y + tip.offsetHeight > innerHeight - 8) y = innerHeight - tip.offsetHeight - 8;
+  tip.style.left = x + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+const hideTip = () => { tip.style.display = 'none'; };
+function laneText(l) {
+  if (!l) return null;
+  if (l.pending) return 'Feed version: ' + fmt(l.views) + ' views at 24 hours, judged at 7 days';
+  return l.lane.replace(/^./, c => c.toUpperCase()) + ': ' + fmt(l.views) + ' views at ' + l.at + (l.x != null ? ', ' + xf(l.x) + ' your usual' : ', no usual yet');
+}
+function about(v) {
+  return [short(v.title, 90), PF[v.platform] + ', posted ' + dayOf(v.t) + ', ' + v.kind_text, laneText(v.at24), v.at7 && !v.at7.pending ? laneText(v.at7) : null,
+    v.v24 == null ? 'No reading yet' : v.state === 'none' ? 'Too few earlier videos to compare with' : v.late ? 'Ordinary on day 1, then won at 7 days' : null];
+}
+
+/* headline */
+function renderSay(vs) {
+  const all = pick(), judged = vs.filter(judgedOf), wins = judged.filter(v => v.state === 'win').sort((a, b) => b.x - a.x);
+  const none = vs.filter(v => v.state === 'none').length, wait = vs.filter(v => v.state === 'wait').length, pend = vs.filter(v => v.state === 'pending').length;
+  let say, bits = [];
+  if (!D.videos.length) {
+    say = 'No numbers yet.';
+    bits.push('Once your keys are set up, each video is read about a day after it goes up and again at 7 days. Run /content-os:winner-check a day after you post, then rebuild this page.');
+  } else if (!D.enough) {
+    say = 'Not enough history yet: ' + D.most + ' of ' + D.base_min + '.';
+    bits.push('A video is judged against your usual: the middle of at least ' + D.base_min + ' of your earlier videos of the same kind. Until then this page shows the numbers without a verdict.');
+    const h = Object.entries(D.history).map(([k, n]) => k + ' ' + n);
+    if (h.length) bits.push('So far: ' + list(h) + '.');
+  } else {
+    say = !vs.length ? 'Nothing posted ' + whenText() + '.' : !judged.length ? 'Nothing to judge yet ' + whenText() + '.'
+      : (wins.length ? wins.length + ' of ' + judged.length : 'None of ' + judged.length) + ' videos beat your usual ' + whenText() + '.';
+    if (wins.length) bits.push('Out in front: ' + list(wins.slice(0, 3).map(v => '“' + short(v.title, 46) + '” at ' + xf(v.x) + ' ' + where(v))) + (wins.length > 3 ? ', with ' + (wins.length - 3) + ' more behind them.' : '.'));
+    const extra = [none ? none + (none === 1 ? ' has' : ' have') + ' too few earlier videos to compare with' : null,
+      pend ? pend + (pend === 1 ? ' is' : ' are') + ' waiting for the 7-day read' : null,
+      wait ? wait + (wait === 1 ? " isn't" : " aren't") + ' a day old yet' : null].filter(Boolean);
+    if (extra.length) bits.push(list(extra).replace(/^./, c => c.toUpperCase()) + '.');
+  }
+  $('#say').textContent = say;
+  $('#lede').textContent = bits.join(' ');
+}
+
+/* the field */
+function renderField(vs) {
+  const box = $('#field'), note = $('#fieldnote'), side = $('#fieldside'); box.textContent = ''; note.textContent = ''; side.textContent = '';
+  const n = vs.length;
+  if (!n) { box.append(h('p', {class: 'empty'}, D.videos.length ? 'No videos in this window. Try 30 days.' : 'Your videos will show up here, each one lifted above or sunk below your usual.')); return; }
+  const ranked = state.range !== 7;
+  const rank = v => judgedOf(v) ? v.x : v.state === 'none' ? -1 : -2;
+  const vids = [...vs].sort(ranked ? (a, b) => rank(b) - rank(a) || b.t - a.t : (a, b) => a.t - b.t);
+  const GUT = 96, avail = Math.max(300, box.clientWidth - GUT - 38);
+  const gap = n > 14 ? 10 : Math.max(10, Math.min(20, Math.round(avail / 60)));
+  let w = Math.floor((avail - (n - 1) * gap) / n);
+  const scrolls = w < 38;
+  w = scrolls ? 66 : Math.min(100, w);
+  const ph = Math.round(w * 16 / 9);
+  box.classList.toggle('tight', w < 60);
+  const xs = vids.filter(judgedOf).map(v => v.x);
+  const hi = Math.min(64, Math.max(4, Math.pow(2, Math.ceil(Math.log2(Math.max(1, ...xs))))));
+  const lo = Math.max(0.125, Math.min(0.5, Math.pow(2, Math.floor(Math.log2(Math.min(1, ...xs))))));
+  const span = Math.log2(hi) - Math.log2(lo), P = Math.round(Math.max(220, Math.min(400, span * 46))), top = 18, H = top + ph + P + (ranked ? 44 : 64);
+  const cy = x => top + ph / 2 + (1 - (Math.log2(Math.min(hi, Math.max(lo, x))) - Math.log2(lo)) / span) * P;
+  const inner = h('div', {class: 'field-in', style: `height:${H}px;width:${Math.max(avail + GUT, GUT + 8 + n * w + (n - 1) * gap) + 24}px`});
+  const gutter = h('div', {class: 'gutter', style: `height:${H}px`});
+  const ticks = (hi > 8 ? [hi, 16, 4, 1, 0.25, 0.125] : [8, 4, 2, 1, 0.5, 0.25, 0.125]).filter((k, i, a) => k <= hi && k >= lo && a.indexOf(k) === i);
+  for (const k of ticks) {
+    inner.append(h('div', {class: 'tick' + (k === 1 ? ' usual' : ''), style: `top:${cy(k)}px`}));
+    gutter.append(h('span', {class: k === 1 ? 'usual' : null, style: `top:${cy(k) - 10}px`}, k === 1 ? 'your usual' : k === 0.5 ? '½x' : k === 0.25 ? '¼x' : k === 0.125 ? '⅛x' : k + 'x'));
+  }
+  inner.append(gutter);
+  let lastDay = '';
+  vids.forEach((v, i) => {
+    const x = GUT + 8 + i * (w + gap), judged = judgedOf(v), y = judged ? cy(v.x) : cy(1);
+    const capB = judged ? xf(v.x) : v.state === 'wait' ? 'not due' : v.state === 'pending' ? '7 days' : 'no usual';
+    inner.append(h('button', {class: 'tile ' + (judged ? v.state : 'ghost'), type: 'button', 'aria-label': short(v.title, 80) + ', ' + v.label,
+      style: `left:${x}px;top:${y - ph / 2}px;width:${w}px;height:${ph}px`,
+      onpointerenter: e => showTip(e.currentTarget, v.label, about(v)), onpointerleave: hideTip,
+      onfocus: e => showTip(e.currentTarget, v.label, about(v)), onblur: hideTip, onclick: () => openRow(v)},
+      h('span', {class: 'pf'}, PFS[v.platform]), h('span', {class: 'tt'}, short(v.title, 40)),
+      h('span', {class: 'cap'}, h('b', null, capB), h('i', null, judged ? compact(v.lead) + ' ' + where(v).replace('as a ', '') : ''))));
+    const d = dayOf(v.t);
+    if (!ranked && d !== lastDay) { inner.append(h('span', {class: 'dlab', style: `left:${x}px`}, d)); lastDay = d; }
+  });
+  box.append(inner);
+  note.textContent = n + (n === 1 ? ' video, ' : ' videos, ') + (ranked ? 'best against your usual first' : 'oldest on the left') + '. Select one to open it.';
+  side.textContent = scrolls ? '[ scroll sideways for the rest ]' : '';
+  box.scrollLeft = ranked ? 0 : box.scrollWidth;
+}
+
+/* stats */
+function renderStats(vs) {
+  const reels = vs.flatMap(v => v.reels), v24 = sum(reels.map(r => r.v24));
+  const prev = state.range ? pick().filter(v => NOW - v.t > state.range * DAY && NOW - v.t <= 2 * state.range * DAY) : [];
+  const p24 = sum(prev.flatMap(v => v.reels).map(r => r.v24)), before = 'the ' + state.range + ' days before';
+  const skip = median(vs.map(v => v.skip)), uskip = median(vs.map(v => v.usual_skip)), keep = median(vs.map(v => v.keep));
+  const items = [
+    [String(vs.length), 'videos posted', reels.length + ' posts counting every version' + (prev.length ? ', against ' + prev.length + ' videos in ' + before : '')],
+    [compact(v24), 'views in the first 24 hours', p24 ? (Math.abs(v24 - p24) / p24 < 0.01 ? 'level with ' : (v24 > p24 ? 'up ' : 'down ') + Math.abs(Math.round(100 * (v24 - p24) / p24)) + '% on ') + before : 'every version added together'],
+    [skip == null ? '–' : Math.round(skip) + '%', 'left in the first 3 seconds', skip == null ? 'Instagram reels only' : uskip == null ? 'the typical reel, lower is better' : 'your usual is ' + Math.round(uskip) + '%, lower is better'],
+    [keep == null ? '–' : keep.toFixed(1) + '%', 'saved or shared it', keep == null ? 'Instagram reels only' : 'of the people the typical reel reached'],
+  ];
+  const box = $('#stats'); box.textContent = '';
+  for (const [big, label, note] of items) box.append(h('figure', {class: 'stat'}, h('b', null, big), h('span', null, label), h('em', null, note)));
+}
+
+/* table */
+const COLS = [['Video', null], ['Posted', 't'], ['First 7 days', null], ['At 24 hours', 'a', 'r'], ['At 7 days', 'b', 'r'], ['Against your usual', 'x'], ['Left in 3 s', 'skip', 'r'], ['Result', null]];
+const sortVal = {t: v => +v.t, a: v => v.at24 ? v.at24.views : -1, b: v => v.at7 && !v.at7.pending ? v.at7.views : -1, x: v => v.x != null ? v.x : -1, skip: v => v.skip != null ? v.skip : 999};
+function spark(v) {
+  const pts = v.top.series.filter(p => p[0] <= 170), W = 104, H = 30, e = s('svg', {class: 'spark', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true'});
+  if (pts.length < 2) return e;
+  const m = Math.max(...pts.map(p => p[1])) || 1, X = hh => 2 + (W - 6) * hh / 168, Y = y => H - 3 - (H - 7) * y / m;
+  e.append(s('path', {d: 'M' + pts.map(p => X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('L')}), s('rect', {x: X(pts[pts.length - 1][0]) - 2.5, y: Y(pts[pts.length - 1][1]) - 2.5, width: 5, height: 5}));
+  return e;
+}
+function diverge(x) {
+  const t = Math.max(-3, Math.min(3, Math.log2(x))), wdt = Math.max(4, Math.abs(t) / 3 * 48);
+  return h('span', {class: 'dv', 'aria-hidden': 'true'}, h('i', {class: t >= 0 ? 'up' : 'down', style: `width:${wdt.toFixed(1)}%`}));
+}
+function cell(l, v, is7) {
+  if (l && l.pending) return [h('span', {class: 'num'}, fmt(l.views)), h('span', {class: 'sub'}, 'feed version, judged ' + dayOf(v.due))];
+  if (l) return [h('span', {class: 'num'}, fmt(l.views)), h('span', {class: 'sub'}, (l.n > 1 ? 'typical of ' + l.n + ' trials' : l.lane) + (l.x != null ? ', ' + xf(l.x) : ', no usual'))];
+  if (is7) return h('span', {class: 'sub'}, v.stayed_trial ? 'stayed a trial' : v.v24 == null ? '' : 'due ' + dayOf(v.due));
+  return h('span', {class: 'sub'}, v.v24 == null ? 'not read yet' : '');
+}
+function sentence(l, v) {
+  if (!l) return '';
+  const pool = `, measured against ${l.pool} other videos from the ${l.span} days before`;
+  if (l.pending) return `The ${l.version} version is on your feed, with ${fmt(l.views)} views at 24 hours. That number is not judged, because it depends on when it reached the feed. It gets judged at 7 days, on ${dayOf(v.due)}. `;
+  const who = l.lane === 'trial versions' ? (l.n > 1 ? `The typical one of its ${l.n} trial versions` : 'Its one trial version')
+    : l.lane === 'feed version' ? (l.direct ? 'It went straight to your feed and' : `The ${l.version} version, which reached your feed,`) : 'It';
+  return `${who} got ${fmt(l.views)} views in ${l.at}` + (l.x != null ? `. Your usual for ${noun(l)} is ${fmt(l.usual)}, so that is ${xf(l.x)}${pool}. `
+    : `. There were too few earlier videos of this kind to say what is usual (${l.pool || 0} of ${D.base_min}). `);
+}
+function detail(v) {
+  let text = sentence(v.at24, v) + sentence(v.at7, v);
+  if (!v.at7 && v.stayed_trial) text += 'No version reached your feed. ';
+  if (v.late) text += 'It looked ordinary at 24 hours and won at 7 days. ';
+  if (v.early_only) text += 'It beat your usual at 24 hours, and not at 7 days. ';
+  if (v.pick_on_feed === false) text += 'The version leading at 24 hours is not the one that ended up on your feed. ';
+  if (v.hook) text += 'Hook pattern: ' + v.hook + '.';
+  const many = v.versions > 1;
+  const vers = [...v.reels].sort((a, b) => (b.v24 || 0) - (a.v24 || 0)).map(r => h('div', {class: 'ver' + (many && r.id === v.best_id ? ' lead' : '')},
+    h('strong', null, r.version),
+    h('span', {class: 'num'}, r.v24 != null ? fmt(r.v24) : '–'),
+    h('span', {class: 'l'}, r.v24 != null ? 'views at 24 hours' : 'not read yet'),
+    r.v7 != null ? h('span', {class: 'l'}, fmt(r.v7) + ' by day 7') : null,
+    r.skip != null ? h('span', {class: 'l'}, Math.round(r.skip) + '% left early') : null,
+    many && r.id === v.best_id ? h('span', {class: 'l'}, 'Best version: crosspost this one') : null,
+    r.feed ? h('span', {class: 'l'}, 'On your feed') : v.platform === 'instagram' && r.v7 != null ? h('span', {class: 'l'}, 'Stayed a trial') : null,
+    r.url ? h('a', {href: r.url, target: '_blank', rel: 'noopener'}, 'Open it') : null));
+  if (many) text += ' The best version is only the one to crosspost. Between versions of one edit the gap is mostly luck, not a verdict on the look.';
+  return h('tr', {class: 'detail'}, h('td', {colspan: COLS.length}, h('div', {class: 'open'}, h('p', {class: 'why'}, text), h('div', {class: 'versions'}, vers))));
+}
+function renderTable(vs) {
+  const t = $('#table'); t.textContent = '';
+  $('#tnote').textContent = vs.length ? `The ${vs.length} videos posted ${whenText()}. Each is read at 24 hours and at 7 days, against your other videos of the same kind at the same age. Select a title to see every version.` : D.videos.length ? 'No videos in this window.' : 'Nothing read yet.';
+  if (!vs.length) return;
+  t.append(h('thead', null, h('tr', null, COLS.map(([name, key, cls]) => h('th', {class: cls, 'aria-sort': key && state.sort === key ? (state.dir < 0 ? 'descending' : 'ascending') : null},
+    key ? h('button', {type: 'button', onclick: () => { state.dir = state.sort === key ? -state.dir : -1; state.sort = key; renderTable(inRange()); }}, name) : name)))));
+  const body = h('tbody');
+  for (const v of [...vs].sort((a, b) => state.dir * (sortVal[state.sort](a) - sortVal[state.sort](b)))) {
+    const open = state.open.has(v.id);
+    body.append(h('tr', {class: 'row ' + v.state, id: 'row-' + v.id},
+      h('td', null, h('div', {class: 'vcell'},
+        h('button', {class: 'title', type: 'button', 'aria-expanded': String(open), onclick: () => { open ? state.open.delete(v.id) : state.open.add(v.id); renderTable(inRange()); }}, short(v.title, 74)),
+        v.hook ? h('div', {class: 'q'}, v.hook) : null,
+        h('div', {class: 'meta'}, h('span', {class: 'chip ' + v.state}, v.label + (v.at ? ' at ' + v.at : '')), PF[v.platform] + ', ' + dayOf(v.t) + ', ' + v.kind_text))),
+      h('td', {class: 'date'}, dayOf(v.t), h('span', {class: 'sub'}, PF[v.platform] + ', ' + v.kind_text)),
+      h('td', null, spark(v)),
+      h('td', {class: 'r', 'data-label': 'At 24 hours'}, cell(v.at24, v, false)),
+      h('td', {class: 'r', 'data-label': 'At 7 days'}, cell(v.at7, v, true)),
+      h('td', {class: 'nw', 'data-label': 'Against your usual'}, v.x != null ? [diverge(v.x), h('span', {class: 'num'}, xf(v.x)), h('span', {class: 'sub'}, v.lane + ', ' + v.at)] : h('span', {class: 'sub'}, v.state === 'none' ? 'nothing to compare' : v.state === 'pending' ? 'at 7 days' : '')),
+      h('td', {class: 'r', 'data-label': 'Left in 3 s'}, v.skip != null ? [h('span', {class: 'num'}, Math.round(v.skip) + '%'), v.usual_skip != null ? h('span', {class: 'sub'}, 'usual ' + Math.round(v.usual_skip) + '%') : null] : ''),
+      h('td', null, h('span', {class: 'chip ' + v.state}, v.label), v.at ? h('span', {class: 'sub', style: 'margin-left:17px'}, 'at ' + v.at) : null)));
+    if (open) body.append(detail(v));
+  }
+  t.append(body);
+}
+function openRow(v) {
+  hideTip(); state.open.add(v.id); renderTable(inRange());
+  const r = document.getElementById('row-' + v.id);
+  if (r) r.scrollIntoView({block: 'center'});
+}
+
+/* growth curves */
+function renderGrowth() {
+  const host = $('#growth'); host.textContent = '';
+  const vids = pick().filter(v => v.top.series.length > 1);
+  $('#growthside').textContent = '[ ' + vids.length + ' videos ]';
+  if (!vids.length) { host.append(h('p', {class: 'empty'}, 'Each video gets a line here once it has been read a few times.')); return; }
+  const W = Math.max(320, host.clientWidth), small = W < 700, H = Math.round(Math.max(330, Math.min(430, W * 0.5))), L = 46, R = small ? 172 : 214, T = 22, B = 38;
+  const top = Math.max(...vids.map(v => v.top.latest || 0), 1000), lo = 2, hi = Math.log10(top * 1.5);
+  const X = hh => L + (W - L - R) * Math.min(hh, 168) / 168, Y = y => T + (H - T - B) * (1 - (Math.log10(Math.max(y, 100)) - lo) / (hi - lo));
+  const svg = s('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Views over the first 7 days for every video'});
+  for (const [val, lab] of [[1e3, '1,000'], [1e4, '10K'], [1e5, '100K'], [1e6, '1M'], [1e7, '10M']]) if (Math.log10(val) < hi)
+    svg.append(s('line', {class: 'gl', x1: L, x2: W - R, y1: Y(val), y2: Y(val)}), s('text', {class: 'ax', x: L - 8, y: Y(val) + 4, 'text-anchor': 'end'}, lab));
+  for (let d = 0; d <= 7; d++) if (!small || d % 2 === 1 || d === 0) svg.append(s('text', {class: 'ax', x: X(d * 24), y: H - B + 20, 'text-anchor': 'middle'}, d === 0 ? 'posted' : 'day ' + d));
+  svg.append(s('line', {class: 'gl', x1: L, x2: W - R, y1: H - B, y2: H - B}));
+  const pts = [], paths = new Map();
+  for (const v of [...vids].sort((a, b) => (a.state === 'win') - (b.state === 'win'))) {
+    const ser = v.top.series.filter(p => p[0] <= 172);
+    if (ser.length < 2) continue;
+    const p = s('path', {class: 'g ' + v.state, d: 'M' + ser.map(q => X(q[0]).toFixed(1) + ' ' + Y(q[1]).toFixed(1)).join('L')});
+    svg.append(p); paths.set(v.id, p);
+    for (const q of ser) pts.push({x: X(q[0]), y: Y(q[1]), v, h: q[0], views: q[1]});
+  }
+  svg.append(s('line', {class: 'ref', x1: X(24), x2: X(24), y1: T - 6, y2: H - B}), s('text', {class: 'reft', x: X(24) + 8, y: T + 2}, '24 hours, the early call'));
+  const ends = vids.filter(v => v.state === 'win' && v.top.series[v.top.series.length - 1][0] >= 140).map(v => { const q = v.top.series.filter(p => p[0] <= 172).pop(); return {v, y: Y(q[1]), views: q[1]}; }).sort((a, b) => a.y - b.y).slice(0, small ? 6 : 8);
+  let prevY = -99;
+  for (const e of ends) {
+    const ly = Math.max(e.y, prevY + 17); prevY = ly;
+    if (ly - e.y > 3) svg.append(s('line', {class: 'lead', x1: X(168) + 3, x2: X(168) + 10, y1: e.y, y2: ly}));
+    svg.append(s('text', {class: 'endl', x: X(168) + 13, y: ly + 4}, short(e.v.title, small ? 17 : 21) + ' ', s('tspan', null, compact(e.views) + (e.v.late ? ', late' : ''))));
+  }
+  const dot = s('circle', {class: 'hotdot', r: 5, style: 'display:none'}); svg.append(dot);
+  let hot = null;
+  const clear = () => { if (hot) paths.get(hot.id).classList.remove('hot'); hot = null; dot.style.display = 'none'; hideTip(); };
+  svg.addEventListener('pointermove', e => {
+    const r = svg.getBoundingClientRect(), k = W / (r.width || W), mx = (e.clientX - r.left) * k, my = (e.clientY - r.top) * k;
+    let best = null, bd = 34 * 34;
+    for (const p of pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } }
+    if (!best) return clear();
+    if (hot !== best.v) { if (hot) paths.get(hot.id).classList.remove('hot'); hot = best.v; const p = paths.get(hot.id); p.classList.add('hot'); svg.insertBefore(p, dot); }
+    dot.setAttribute('cx', best.x); dot.setAttribute('cy', best.y); dot.style.display = '';
+    const age = best.h < 36 ? Math.round(best.h) + ' hours' : (best.h / 24).toFixed(1) + ' days';
+    showTip({left: r.left + best.x / k - 6, right: r.left + best.x / k + 6, top: r.top + best.y / k - 20}, fmt(best.views) + ' views at ' + age,
+      [short(best.v.title, 90), PF[best.v.platform] + ', posted ' + dayOf(best.v.t) + ', ' + best.v.kind_text, best.v.label + (best.v.x != null ? ', ' + xf(best.v.x) + ' your usual for its ' + best.v.lane : '') + (best.v.late ? ', won after an ordinary day 1' : '')]);
+  });
+  svg.addEventListener('pointerleave', clear);
+  host.append(svg);
+}
+
+/* did the 24-hour call hold */
+function renderCall() {
+  const b = D.backtest, box = $('#call'), w24 = b.held + b.early_only, wf = b.held + b.late;
+  if (!b.n) {
+    box.append(h('p', {class: 'first'}, h('b', null, 'Nothing to compare yet. '), 'This fills in once videos have been judged both at 24 hours and at 7 days. Each needs ' + D.base_min + ' earlier videos of its kind first.'));
+  } else {
+    const rows = [[b.held, 'held', 'beat your usual at 24 hours, and again at 7 days', true], [b.early_only, 'early only', 'beat it at 24 hours, not at 7 days'],
+      [b.late, 'late winner', 'ordinary at 24 hours, beat it at 7 days'], [b.neither, 'stayed ordinary', 'ordinary at both readings']];
+    box.append(h('div', {class: 'tree'}, h('p', {class: 'root'}, '24-hour call /'), h('ol', null, rows.map(([n, word, what, on]) =>
+        h('li', null, h('span', {class: 'n' + (on ? ' on' : '')}, String(n)), h('span', null, word), h('span', {class: 'd'}, what))))),
+      h('p', {class: 'first'}, h('b', null, w24 ? `${b.held} of ${w24} wins at 24 hours also won at 7 days.` : 'No video judged both ways has won at 24 hours yet.'),
+        (wf ? ` ${b.late} of the ${wf} wins at 7 days looked ordinary on day 1.` : '') + (b.n < 10 ? ` With ${b.n} videos judged both ways, that is too thin to lean on.` : '') + (b.rho != null ? ` Rank agreement between the two readings is ${b.rho.toFixed(2)}, where 1 means the same order.` : '')));
+  }
+  const g = b.growth || {}, lines = [];
+  const pct = x => Math.round((x - 1) * 100);
+  if (g['a trial version that stayed a trial'] != null) lines.push(`An Instagram version that stays a trial has ${pct(g['a trial version that stayed a trial'])}% more views by day 7 than at 24 hours.`);
+  if (g['a trial version that reached the feed'] != null) lines.push(`One that reaches your feed has ${g['a trial version that reached the feed']}x.`);
+  if (g['a reel posted straight to the feed'] != null) lines.push(`A reel posted straight to the feed has ${g['a reel posted straight to the feed']}x.`);
+  if (g['a YouTube Short'] != null) lines.push(`A YouTube Short has ${g['a YouTube Short']}x.`);
+  if (g['a YouTube long video'] != null) lines.push(`A long video has ${g['a YouTube long video']}x.`);
+  if (lines.length) box.append(h('p', null, lines.join(' ') + ' (the middle post of each kind)'));
+  if (b.sets) box.append(h('p', null, 'In Instagram sets with several versions, the one leading at 24 hours was the one on your feed in ', h('b', null, `${b.same} of ${b.sets}`), '.'));
+}
+
+/* hook patterns */
+function renderPatterns() {
+  const box = $('#pats'), tested = D.patterns.filter(p => p.of), rest = D.patterns.filter(p => !p.of);
+  for (const p of tested) box.append(h('div', {class: 'pat'},
+    h('strong', null, p.name), h('span', {class: 'shape'}, p.shape),
+    p.note ? h('em', null, p.note.replace(/^./, c => c.toUpperCase())) : null,
+    h('span', {class: 'score'}, h('span', {class: 'pips', 'aria-hidden': 'true'}, Array.from({length: Math.min(p.of, 30)}, (_, i) => h('span', {class: 'pip' + (i < p.won ? ' on' : '')}))), h('b', null, p.won + ' of ' + p.of))));
+  if (!tested.length && D.patterns.length) box.append(h('p', {class: 'empty'}, 'No pattern has a result yet. The winner-check skill counts each video against the pattern its hook used.'));
+  if (rest.length) $('#untested').append(h('b', null, 'No result yet: '), list(rest.map(p => p.name)) + '.');
+  if (!D.patterns.length) box.append(h('p', {class: 'empty'}, 'No hook bank found in your workspace yet. Write a script with /content-os:script to start one.'));
+}
+
+function render() { const vs = inRange(); renderSay(vs); renderField(vs); renderStats(vs); renderTable(vs); }
+function seg(id, options, key, after) {
+  const box = $(id);
+  options.forEach(([val, name]) => box.append(h('button', {type: 'button', 'aria-pressed': String(state[key] === val), onclick: e => {
+    state[key] = val; box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === e.currentTarget))); render(); if (after) after(); }}, name)));
+}
+seg('#range', [[7, '7 days'], [30, '30 days'], [0, 'Everything']], 'range');
+if (D.platforms.length > 1) seg('#plat', [['all', 'All'], ...D.platforms.map(p => [p, PF[p]])], 'platform', renderGrowth);
+$('#stamp').textContent = (D.platforms.map(p => PF[p]).join(' and ') || 'Your videos') + ', read ' + NOW.toLocaleDateString('en-US', {month: 'short', day: 'numeric'}) + ' at ' + NOW.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'});
+$('#longh').textContent = 'One line per video: its most-viewed version, from the moment it went up to day 7. A line that jumps late is usually an Instagram trial version reaching your feed. A version that stays a trial is flat after the first day.';
+render(); renderGrowth(); renderCall(); renderPatterns();
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { renderField(inRange()); renderGrowth(); }, 150); });
+addEventListener('scroll', hideTip, {passive: true});
+</script>
+</body>
+</html>

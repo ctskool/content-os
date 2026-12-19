@@ -1,0 +1,88 @@
+{
+  "creator": {
+    "name": "Maya",
+    "youtube_channel_id": "",
+    "instagram": "",
+    "tiktok": ""
+  },
+  "modules": {
+    "morning_intel": true,
+    "outlier_radar": true,
+    "script": true,
+    "trial_reels": true,
+    "tool_post": true,
+    "winner_check": true,
+    "dashboard": true,
+    "crosspost": true
+  },
+  "niche": {
+    "one_line": "Home espresso for people who just bought their first machine",
+    "audience": "Beginners with a sub-$700 setup who want cafe-quality shots at home",
+    "terms": [
+      "espresso",
+      "barista",
+      "latte",
+      "grinder",
+      "portafilter",
+      "coffee",
+      "crema",
+      "tamp"
+    ],
+    "exclude_terms": [
+      "giveaway",
+      "asmr"
+    ]
+  },
+  "formats": {
+    "shorts": true,
+    "long_form": true
+  },
+  "cta": {
+    "shorts": "Comment DIAL and I'll send you the dial-in chart.",
+    "long_form": "The dial-in chart is linked in the description."
+  },
+  "radar": {
+    "queries": [
+      "home espresso",
+      "espresso machine review",
+      "dial in espresso",
+      "latte art beginner"
+    ],
+    "shorts_queries": [
+      "espresso",
+      "latte art",
+      "coffee grinder"
+    ],
+    "subs_min": 200,
+    "subs_max": 100000,
+    "ratio": 1.5,
+    "shorts_ratio": 3.0,
+    "shorts_min_views": 5000
+  },
+  "intel": {
+    "sources": {
+      "news": true,
+      "youtube": true,
+      "radar": true,
+      "hn": false,
+      "github": false
+    },
+    "news_feeds": [
+      {
+        "name": "Sprudge",
+        "url": "https://sprudge.com/feed"
+      }
+    ],
+    "youtube_queries": [
+      "espresso",
+      "home barista",
+      "coffee grinder review"
+    ],
+    "hn_keywords": [],
+    "github_keywords": []
+  },
+  "short_form_search": {
+    "query": "home espresso tips, machines and grinders for beginners",
+    "audience_query": "Culture/Region: US and English-speaking; Global: true; Demographics: adults 20-45 who make coffee at home;"
+  }
+}

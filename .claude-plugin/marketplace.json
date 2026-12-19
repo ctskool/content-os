@@ -1,0 +1,15 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "content-os",
+  "owner": { "name": "Chase AI" },
+  "description": "A content system for Claude Code: a morning brief for your niche, an outlier radar, a hook bank that learns from your own results, and scripts you can record from.",
+  "plugins": [
+    {
+      "name": "content-os",
+      "source": "./plugins/content-os",
+      "description": "Find it, plan it, write it. Setup builds your profile and walks you through the accounts; the morning brief and outlier radar find what is working in your niche; the script skill writes what you record, using a hook bank that tracks which openings win for you.",
+      "keywords": ["content", "youtube", "shorts", "instagram", "research", "scripts", "hooks"],
+      "category": "productivity"
+    }
+  ]
+}
